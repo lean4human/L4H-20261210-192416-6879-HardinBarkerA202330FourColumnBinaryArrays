@@ -24,6 +24,30 @@
           "value": "这三个等式给出满足行列窗口约束的数组在所有适用高度下的计数闭式、形式生成函数和固定阶递推。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1 each column has two cells and supplies no adjacent-window comparison. The series coefficient at index zero is zero by the positive offset. At n=6 the recurrence uses indices five through one.",
+        "correspondence": {
+          "conclusion": "The conjunction states the source quartic multiplied by twelve, Barker’s rational generating series in PowerSeries ℚ, and Barker’s signed five-lag equality over the integers.",
+          "correspondence": "The English and Chinese texts carry the same comparison, index and coefficient data. The array definitions and all three target conjuncts match the fixed upstream claim after renaming the six declarations.",
+          "definitions": "Bool cells on Fin (n+1) × Fin 4 give labeled rectangular arrays. The integer bit map and the two horizontal starts and all in-bounds vertical starts implement the source comparison. Nat.card counts the valid subtype.",
+          "hypotheses": "The same open-boundary window rule applies to every row and column. The quartic ranges over positive indices, the series uses the positive-index sequence, and the five-lag recurrence starts once every cited index is positive.",
+          "reviewer": "site-review-e_YDZ-Uj81WR8X5DHp1CrX3yx0F2nuIRYSZkxPz3MYo",
+          "scope": "The conjunction groups the three claims appearing in the same A202330 FORMULA field for the native width-four count. The parent table and adjacent widths have their own OEIS coordinates.",
+          "source_statement": "OEIS A202330 NAME and OFFSET define the count and its positive indices. FORMULA gives the empirical quartic at HTML line 241 and the two separately stated Barker conjectures at lines 245 and 247."
+        },
+        "dependencies": "The frozen definitions use Mathlib finite indices, cardinality and formal power series. The later proof cites the fixed HardinA202330.result declaration, whose claim uses the same count and formulas.",
+        "domains": "The array domain is Fin (n+1) × Fin 4 with Boolean entries. Counts are natural numbers, interpreted in the integers for the quartic and recurrence and in the rationals for the power series.",
+        "evidence": {
+          "audit_sha256": "910c951900f8b52c2a0a7a993193bb3f682648615db195bb243cea82931338b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f97d02dd6f37ad6e772a586ca1bcb470c1c91322d4b4ab1ce68e00a9cbde27e"
+        },
+        "nonvacuity": "The source data include counts 36, 82, 162, 289 and 478 at the first five indices. The all-zero labeled array satisfies both window comparisons at every stated height.",
+        "preparer": "site-publication-ee24d28c388c6ae2689aafe1f7d49a414a2aa6a6",
+        "reviewer": "site-review-e_YDZ-Uj81WR8X5DHp1CrX3yx0F2nuIRYSZkxPz3MYo",
+        "source_sha256": "30e5c9553af853aae47cdef547e2df27a1a167d1f07abc31de4ed3b305e183f6",
+        "target_digest": "a02a8b5afae6543d6fd4b8d4129b57df9eb69ecb27468d125653207602020095"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "ee24d28c388c6ae2689aafe1f7d49a414a2aa6a6",
         "sha256": "30e5c9553af853aae47cdef547e2df27a1a167d1f07abc31de4ed3b305e183f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a02a8b5afae6543d6fd4b8d4129b57df9eb69ecb27468d125653207602020095"
     }
   }
