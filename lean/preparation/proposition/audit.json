@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The horizontal starts are zero and one. The vertical condition i+2 < n+1 retains triples inside the array and supplies no constraints at n=1.",
+      "clause": "native-array-count",
+      "conclusion": "Nat.card of the subtype satisfying both directional conditions gives the number of source-valid labeled arrays at that index.",
+      "definitions": "Fin (n+1) × Fin 4 indexes the labeled cells. Bool encodes the two entries, and the integer bit map sends false to zero and true to one.",
+      "dependencies": "The count depends on the integer bit map and the horizontal and vertical predicates. Each of the three formulas uses this same count.",
+      "hypotheses": "Every pair of consecutive windows shares its middle bit. Reading left to right or top to bottom compares their numerical values by the non-strict inequality 2u+v ≤ 2v+w.",
+      "nonvacuity": "All-zero and all-one arrays are valid at every positive index, including n=1, where the OEIS count equals 36.",
+      "quantifiers": "For any stated index n, the horizontal rule applies to every row and both possible starts. The vertical rule applies to every column and each in-bounds start.",
+      "scope_and_credit": "Hardin authored the 2011 OEIS entry. NAME fixes the four-column array count, and the parent-table cross-reference identifies it as column three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The native count can be defined for a one-row array at n=0. The series specifies zero at that index and begins with the source count 36 at n=1.",
+      "clause": "positive-sequence-index",
+      "conclusion": "The frozen series is the sum of the positive-index counts times the corresponding powers of x, with constant coefficient zero.",
+      "definitions": "PowerSeries.mk uses rational coefficients, with an if expression assigning zero at index zero and the coerced count at each positive index.",
+      "dependencies": "The coefficient function uses the same native count as the integer identities and its explicit zero branch records the start of the sequence.",
+      "hypotheses": "The OEIS OFFSET field is 1,1. Its first component marks the first sequence index, and thus fixes the lower bound in the series of these counts.",
+      "nonvacuity": "The OEIS data supply a first coefficient of 36 at index one and a second coefficient of 82, so the prescribed series has nonzero positive-degree terms.",
+      "quantifiers": "Coefficient indices are natural numbers. Every index at least one contributes its native count to the series, and the coefficient at zero is specified separately.",
+      "scope_and_credit": "The offset is from Hardin’s OEIS A202330 entry. It applies to the series in Barker’s FORMULA block and the index range of the shared sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included and gives 432 divided by twelve, which is 36, the first value printed in the source. The quartic ranges over positive indices.",
+      "clause": "quartic",
+      "conclusion": "Multiplying the five source coefficients by twelve gives 1, 16, 83, 176 and 156 in descending degree, exactly the integer equality in the target.",
+      "definitions": "a_n is the native array count. Coercions put the count and its index in the integers for the scaled polynomial identity.",
+      "dependencies": "Clearing the fixed denominator twelve converts the empirical rational quartic to an integer equality for the same native count.",
+      "hypotheses": "The only index hypothesis is 1 ≤ n. The row and column constraints enter through a202330Count at that same index.",
+      "nonvacuity": "The native count is defined by valid labeled arrays. Its first value is supplied in OEIS and its domain contains the all-zero array at each positive index.",
+      "quantifiers": "The first conjunct quantifies over natural n with 1 ≤ n, covering exactly the positive integer indices in the OEIS count.",
+      "scope_and_credit": "FORMULA line 241 labels this quartic empirical. Barker’s dated conjecture block starts at line 243, after the empirical formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides have constant coefficient zero. The coefficient of degree one is 36, matching the first source term under OFFSET 1,1.",
+      "clause": "generating-function",
+      "conclusion": "The target multiplies X times the polynomial with coefficients 36, −98, 112, −61, 13 by the inverse of (1−X)^5, matching Barker’s quotient.",
+      "definitions": "PowerSeries.X represents x. The left series uses the native counts at positive indices and its explicitly defined zero content at index zero.",
+      "dependencies": "This clause uses the series built from a202330Count and the formal-series inverse of a denominator whose constant coefficient is one.",
+      "hypotheses": "Offset one sets the lower limit of the sum. The denominator (1−X)^5 has constant coefficient one and is invertible in the formal-series ring.",
+      "nonvacuity": "The equality involves every native coefficient. The first coefficient 36 contributes at degree one and places a concrete constraint on the equality.",
+      "quantifiers": "The generating-function conjunct is one equality of rational formal series, equivalent to agreement at every natural coefficient index.",
+      "scope_and_credit": "The G.f. formula at HTML line 245 is the first of Colin Barker’s two conjectures in the dated block at lines 243–249.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible index is six. Its predecessor indices are five, four, three, two and one. The source provides the five starting values.",
+      "clause": "signed-recurrence",
+      "conclusion": "The lag coefficients 5, −10, 10, −5 and 1 occur in that order on the right of an integer equality with the count at n on the left.",
+      "definitions": "Each term is the native array count at its indicated index, coerced to the integers before multiplication and signed addition or subtraction.",
+      "dependencies": "This clause uses the same native count as the first conjunct. The integer ring preserves both negative lag coefficients.",
+      "hypotheses": "The 6 ≤ n hypothesis makes every preceding index positive and makes all five natural-number subtractions agree with ordinary lag indices.",
+      "nonvacuity": "At n=6 the equality compares the source count 746 to the signed combination of the first five source counts, which is also 746.",
+      "quantifiers": "The recurrence is universally quantified over natural indices n at least six, with the five lag arguments n−1 through n−5.",
+      "scope_and_credit": "The line at HTML 247 records Barker’s second conjecture. The lower bound follows from the OEIS offset and the five previous terms.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f97d02dd6f37ad6e772a586ca1bcb470c1c91322d4b4ab1ce68e00a9cbde27e",
+  "repository": "lean4human/L4H-20261210-192416-6879-HardinBarkerA202330FourColumnBinaryArrays",
+  "reviewer_operation": "site-review-e_YDZ-Uj81WR8X5DHp1CrX3yx0F2nuIRYSZkxPz3MYo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete archived A202330 entry ties the NAME count and OFFSET 1,1 to all three lines in FORMULA. The frozen text preserves the labeled four-column array domain and both ordered window comparisons. The quartic, the rational formal generating function and the signed five-lag recurrence are all present at their applicable indices. Hardin authored the source entry and Barker is credited for the two conjectures in the dated block. Cross-references lead to different array dimensions or to the wider parent table. The fixed Lean declaration aligns with every conjunct of this exact target.",
+  "source_digest": "30e5c9553af853aae47cdef547e2df27a1a167d1f07abc31de4ed3b305e183f6",
+  "target_id": "proposition"
+}
