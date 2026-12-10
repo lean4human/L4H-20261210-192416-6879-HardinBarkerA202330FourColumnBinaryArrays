@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192416-6879-HardinBarkerA202330FourColumnBinaryArrays",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a_n$ be the number of $(n+1)\\times 4$ binary arrays in which the two-bit windows in each row are nondecreasing from left to right and the two-bit windows in each column are nondecreasing from top to bottom. A window $(u,v)$ has the integer value $2u+v$, so every consecutive triple $(u,v,w)$ in either direction must satisfy $2u+v\\le 2v+w$.\n\nDo the following three identities hold? The generating-function identity is in the ring of formal power series $\\mathbb{Q}[[x]]$.\n\n$$\n12a_n=n^4+16n^3+83n^2+176n+156\\qquad(n\\ge 1).\n$$\n\n$$\n\\sum_{n\\ge 1}a_n x^n=\\frac{x(36-98x+112x^2-61x^3+13x^4)}{(1-x)^5}.\n$$\n\n$$\na_n=5a_{n-1}-10a_{n-2}+10a_{n-3}-5a_{n-4}+a_{n-5}\\qquad(n\\ge 6).\n$$",
+          "title": "Hardin and Barker’s counting formulas for four-column binary arrays (OEIS A202330)",
+          "value": "The three identities give a closed count, a rational generating series and a fixed-order recurrence for every supported height under the row and column window conditions."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $a_n$ 为满足下列条件的 $(n+1)\\times 4$ 二进制数组的个数。每行的两位滑动窗口从左到右非递减，每列的两位滑动窗口从上到下非递减。窗口 $(u,v)$ 的整数值为 $2u+v$，所以沿任一方向的每组相邻三项 $(u,v,w)$ 都须满足 $2u+v\\le 2v+w$。\n\n下列三个等式是否都成立？生成函数等式在形式幂级数环 $\\mathbb{Q}[[x]]$ 中理解。\n\n$$\n12a_n=n^4+16n^3+83n^2+176n+156\\qquad(n\\ge 1).\n$$\n\n$$\n\\sum_{n\\ge 1}a_n x^n=\\frac{x(36-98x+112x^2-61x^3+13x^4)}{(1-x)^5}.\n$$\n\n$$\na_n=5a_{n-1}-10a_{n-2}+10a_{n-3}-5a_{n-4}+a_{n-5}\\qquad(n\\ge 6).\n$$",
+          "title": "Hardin 和 Barker 的四列二进制数组计数公式（OEIS A202330）",
+          "value": "这三个等式给出满足行列窗口约束的数组在所有适用高度下的计数闭式、形式生成函数和固定阶递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A202330, revision 8 (27 May 2018), NAME, OFFSET and FORMULA. The FORMULA field contains the empirical quartic and the two conjectures attributed to Colin Barker.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin authored the OEIS entry. Its FORMULA field labels the quartic empirical and attributes the generating function and recurrence conjectures to Colin Barker, dated 27 May 2018. The fixed TrureTuring theorem by the project contributors proves all three identities for the labeled array count.",
+        "revision": "ee24d28c388c6ae2689aafe1f7d49a414a2aa6a6",
+        "sha256": "30e5c9553af853aae47cdef547e2df27a1a167d1f07abc31de4ed3b305e183f6"
+      },
+      "state": "preparing",
+      "target_digest": "a02a8b5afae6543d6fd4b8d4129b57df9eb69ecb27468d125653207602020095"
+    }
+  }
 }
