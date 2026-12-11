@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a_n$ be the number of $(n+1)\\times 4$ binary arrays in which the two-bit windows in each row are nondecreasing from left to right and the two-bit windows in each column are nondecreasing from top to bottom. A window $(u,v)$ has the integer value $2u+v$, so every consecutive triple $(u,v,w)$ in either direction must satisfy $2u+v\\le 2v+w$.",
+      "id": "native-array-count",
+      "lean_fragment": "def a202330Bit (b : Bool) : ℤ := if b then 1 else 0\n\ndef a202330Horizontal (r : Fin 4 → Bool) : Prop :=\n  ∀ j : Fin 2, 2 * a202330Bit (r ⟨j.val, by omega⟩) + a202330Bit (r ⟨j.val+1, by omega⟩) ≤\n    2 * a202330Bit (r ⟨j.val+1, by omega⟩) + a202330Bit (r ⟨j.val+2, by omega⟩)\n\ndef a202330Valid {n : ℕ} (a : Fin (n+1) × Fin 4 → Bool) : Prop :=\n  (∀ i, a202330Horizontal (fun j => a (i,j))) ∧\n  ∀ i : ℕ, ∀ hi : i+2 < n+1, ∀ j : Fin 4,\n    2 * a202330Bit (a (⟨i, by omega⟩,j)) + a202330Bit (a (⟨i+1, by omega⟩,j)) ≤\n      2 * a202330Bit (a (⟨i+1, by omega⟩,j)) + a202330Bit (a (⟨i+2, hi⟩,j))\n\nnoncomputable def a202330Count (n : ℕ) : ℕ :=\n  Nat.card {a : Fin (n+1) × Fin 4 → Bool // a202330Valid a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at index $1$, so the coefficient of $x^0$ in the series is zero.",
+      "id": "positive-sequence-index",
+      "lean_fragment": "noncomputable def a202330GeneratingSeries : PowerSeries ℚ :=\n  PowerSeries.mk (fun n => if n = 0 then 0 else (a202330Count n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n12a_n=n^4+16n^3+83n^2+176n+156\\qquad(n\\ge 1).\n$$",
+      "id": "quartic",
+      "lean_fragment": "  (∀ n : ℕ, 1 ≤ n → 12 * (a202330Count n : ℤ) =\n    (n : ℤ)^4 + 16*(n : ℤ)^3 + 83*(n : ℤ)^2 + 176*(n : ℤ) + 156) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{n\\ge 1}a_n x^n=\\frac{x(36-98x+112x^2-61x^3+13x^4)}{(1-x)^5}.\n$$",
+      "id": "generating-function",
+      "lean_fragment": "  (let X : PowerSeries ℚ := PowerSeries.X\n   a202330GeneratingSeries = X*(36-98*X+112*X^2-61*X^3+13*X^4) * ((1-X)^5)⁻¹) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na_n=5a_{n-1}-10a_{n-2}+10a_{n-3}-5a_{n-4}+a_{n-5}\\qquad(n\\ge 6).\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 6 ≤ n → (a202330Count n : ℤ) =\n    5*(a202330Count (n-1) : ℤ) - 10*(a202330Count (n-2) : ℤ) + 10*(a202330Count (n-3) : ℤ) -\n      5*(a202330Count (n-4) : ℤ) + (a202330Count (n-5) : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ee24d28c388c6ae2689aafe1f7d49a414a2aa6a6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition defines the count directly from binary arrays. It states the quartic in the integers, the rational formal series with zero constant coefficient, and the signed recurrence from index six.",
+      "credit": "R. H. Hardin authored the OEIS array entry in 2011. Its quartic carries the original empirical label. Colin Barker proposed the generating function and recurrence on 27 May 2018. The fixed Trureturing declaration gives the later formal proof of the three identities.",
+      "motivation": "The row and column window rule defines the native labeled array count of OEIS A202330. Its source gives an empirical quartic and two conjectural descriptions of the same positive-index sequence.",
+      "statement": "For each integer $n\\ge 1$, let $a_n$ be the number of $(n+1)\\times 4$ binary arrays in which the two-bit windows in each row are nondecreasing from left to right and the two-bit windows in each column are nondecreasing from top to bottom. A window $(u,v)$ has the integer value $2u+v$, so every consecutive triple $(u,v,w)$ in either direction must satisfy $2u+v\\le 2v+w$.\n\nDo the following three identities hold? The generating-function identity is in the ring of formal power series $\\mathbb{Q}[[x]]$.\n\n$$\n12a_n=n^4+16n^3+83n^2+176n+156\\qquad(n\\ge 1).\n$$\n\n$$\n\\sum_{n\\ge 1}a_n x^n=\\frac{x(36-98x+112x^2-61x^3+13x^4)}{(1-x)^5}.\n$$\n\n$$\na_n=5a_{n-1}-10a_{n-2}+10a_{n-3}-5a_{n-4}+a_{n-5}\\qquad(n\\ge 6).\n$$",
+      "title": "Hardin and Barker’s counting formulas for four-column binary arrays (OEIS A202330)"
+    },
+    "zh": {
+      "contribution": "冻结命题直接由二进制数组定义计数，陈述整数四次式、常数项为零的有理系数形式幂级数，以及从第六项开始的有符号整数递推。",
+      "credit": "R. H. Hardin 于 2011 年创建数组计数条目，原公式栏将四次式标为经验公式。Colin Barker 于 2018 年 5 月 27 日提出生成函数和递推猜想。固定的 Trureturing 声明给出三个等式的后续形式证明。",
+      "motivation": "OEIS A202330 由行和列中的两位窗口规则定义带标号数组的原生计数。该条目给出同一正下标数列的经验四次式与两条猜想公式。",
+      "statement": "对每个整数 $n\\ge 1$，令 $a_n$ 为满足下列条件的 $(n+1)\\times 4$ 二进制数组的个数。每行的两位滑动窗口从左到右非递减，每列的两位滑动窗口从上到下非递减。窗口 $(u,v)$ 的整数值为 $2u+v$，所以沿任一方向的每组相邻三项 $(u,v,w)$ 都须满足 $2u+v\\le 2v+w$。\n\n下列三个等式是否都成立？生成函数等式在形式幂级数环 $\\mathbb{Q}[[x]]$ 中理解。\n\n$$\n12a_n=n^4+16n^3+83n^2+176n+156\\qquad(n\\ge 1).\n$$\n\n$$\n\\sum_{n\\ge 1}a_n x^n=\\frac{x(36-98x+112x^2-61x^3+13x^4)}{(1-x)^5}.\n$$\n\n$$\na_n=5a_{n-1}-10a_{n-2}+10a_{n-3}-5a_{n-4}+a_{n-5}\\qquad(n\\ge 6).\n$$",
+      "title": "Hardin 和 Barker 的四列二进制数组计数公式（OEIS A202330）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192416-6879-HardinBarkerA202330FourColumnBinaryArrays",
+  "review_scope": {
+    "boundary_cases": "At n=1 each column has two cells and supplies no adjacent-window comparison. The series coefficient at index zero is zero by the positive offset. At n=6 the recurrence uses indices five through one.",
+    "correspondence": {
+      "conclusion": "The conjunction states the source quartic multiplied by twelve, Barker’s rational generating series in PowerSeries ℚ, and Barker’s signed five-lag equality over the integers.",
+      "correspondence": "The English and Chinese texts carry the same comparison, index and coefficient data. The array definitions and all three target conjuncts match the fixed upstream claim after renaming the six declarations.",
+      "definitions": "Bool cells on Fin (n+1) × Fin 4 give labeled rectangular arrays. The integer bit map and the two horizontal starts and all in-bounds vertical starts implement the source comparison. Nat.card counts the valid subtype.",
+      "hypotheses": "The same open-boundary window rule applies to every row and column. The quartic ranges over positive indices, the series uses the positive-index sequence, and the five-lag recurrence starts once every cited index is positive.",
+      "reviewer": "site-review-e_YDZ-Uj81WR8X5DHp1CrX3yx0F2nuIRYSZkxPz3MYo",
+      "scope": "The conjunction groups the three claims appearing in the same A202330 FORMULA field for the native width-four count. The parent table and adjacent widths have their own OEIS coordinates.",
+      "source_statement": "OEIS A202330 NAME and OFFSET define the count and its positive indices. FORMULA gives the empirical quartic at HTML line 241 and the two separately stated Barker conjectures at lines 245 and 247."
+    },
+    "dependencies": "The frozen definitions use Mathlib finite indices, cardinality and formal power series. The later proof cites the fixed HardinA202330.result declaration, whose claim uses the same count and formulas.",
+    "domains": "The array domain is Fin (n+1) × Fin 4 with Boolean entries. Counts are natural numbers, interpreted in the integers for the quartic and recurrence and in the rationals for the power series.",
+    "nonvacuity": "The source data include counts 36, 82, 162, 289 and 478 at the first five indices. The all-zero labeled array satisfies both window comparisons at every stated height.",
+    "preparer": "site-publication-ee24d28c388c6ae2689aafe1f7d49a414a2aa6a6",
+    "reviewer": "site-review-e_YDZ-Uj81WR8X5DHp1CrX3yx0F2nuIRYSZkxPz3MYo",
+    "source_sha256": "30e5c9553af853aae47cdef547e2df27a1a167d1f07abc31de4ed3b305e183f6",
+    "target_digest": "a02a8b5afae6543d6fd4b8d4129b57df9eb69ecb27468d125653207602020095"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A202330, revision 8 (27 May 2018), NAME, OFFSET and FORMULA. The FORMULA field contains the empirical quartic and the two conjectures attributed to Colin Barker.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin authored the OEIS entry. Its FORMULA field labels the quartic empirical and attributes the generating function and recurrence conjectures to Colin Barker, dated 27 May 2018. The fixed TrureTuring theorem by the project contributors proves all three identities for the labeled array count.",
+    "revision": "ee24d28c388c6ae2689aafe1f7d49a414a2aa6a6",
+    "sha256": "30e5c9553af853aae47cdef547e2df27a1a167d1f07abc31de4ed3b305e183f6"
+  },
+  "source_digest": "30e5c9553af853aae47cdef547e2df27a1a167d1f07abc31de4ed3b305e183f6",
+  "sources": {
+    "README.md": {
+      "sha256": "30e5c9553af853aae47cdef547e2df27a1a167d1f07abc31de4ed3b305e183f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef a202330Bit (b : Bool) : ℤ := if b then 1 else 0\n\ndef a202330Horizontal (r : Fin 4 → Bool) : Prop :=\n  ∀ j : Fin 2, 2 * a202330Bit (r ⟨j.val, by omega⟩) + a202330Bit (r ⟨j.val+1, by omega⟩) ≤\n    2 * a202330Bit (r ⟨j.val+1, by omega⟩) + a202330Bit (r ⟨j.val+2, by omega⟩)\n\ndef a202330Valid {n : ℕ} (a : Fin (n+1) × Fin 4 → Bool) : Prop :=\n  (∀ i, a202330Horizontal (fun j => a (i,j))) ∧\n  ∀ i : ℕ, ∀ hi : i+2 < n+1, ∀ j : Fin 4,\n    2 * a202330Bit (a (⟨i, by omega⟩,j)) + a202330Bit (a (⟨i+1, by omega⟩,j)) ≤\n      2 * a202330Bit (a (⟨i+1, by omega⟩,j)) + a202330Bit (a (⟨i+2, hi⟩,j))\n\nnoncomputable def a202330Count (n : ℕ) : ℕ :=\n  Nat.card {a : Fin (n+1) × Fin 4 → Bool // a202330Valid a}\n\nnoncomputable def a202330GeneratingSeries : PowerSeries ℚ :=\n  PowerSeries.mk (fun n => if n = 0 then 0 else (a202330Count n : ℚ))\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → 12 * (a202330Count n : ℤ) =\n    (n : ℤ)^4 + 16*(n : ℤ)^3 + 83*(n : ℤ)^2 + 176*(n : ℤ) + 156) ∧\n  (let X : PowerSeries ℚ := PowerSeries.X\n   a202330GeneratingSeries = X*(36-98*X+112*X^2-61*X^3+13*X^4) * ((1-X)^5)⁻¹) ∧\n  (∀ n : ℕ, 6 ≤ n → (a202330Count n : ℤ) =\n    5*(a202330Count (n-1) : ℤ) - 10*(a202330Count (n-2) : ℤ) + 10*(a202330Count (n-3) : ℤ) -\n      5*(a202330Count (n-4) : ℤ) + (a202330Count (n-5) : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "a02a8b5afae6543d6fd4b8d4129b57df9eb69ecb27468d125653207602020095"
+  },
+  "target_id": "proposition"
+}
